@@ -1,0 +1,10 @@
+{
+    "title": "Ship Models Memorial",
+    "url": "https://example.com",
+    "language": "en",
+    "description": "A memorial website dedicated to ship models and their creator.",
+    "author": {
+        "name": "Author Name",
+        "email": "contact@example.com"
+    }
+}

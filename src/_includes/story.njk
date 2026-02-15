@@ -1,0 +1,17 @@
+---
+layout: base.njk
+---
+
+{% set t = (en if locale == 'en' else uk) %}
+
+<article class="story-content">
+  <h1>{{ t.title }}</h1>
+  
+  {% if hero_image %}
+    <img src="{{ hero_image }}" alt="{{ t.title }}" class="hero-image">
+  {% endif %}
+
+  <div class="content">
+    {{ t.content | renderMarkdown | safe }}
+  </div>
+</article>

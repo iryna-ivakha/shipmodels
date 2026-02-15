@@ -1,0 +1,14 @@
+---
+permalink: /api/models.json
+eleventyExcludeFromCollections: true
+---
+[
+{% for model in collections.model %}
+  {
+    "title": "{{ (model.data.en.title if model.data.locale == 'en' else model.data.uk.title) | escape }}",
+    "url": "{{ model.url }}",
+    "image": "{{ model.data.images[0] }}",
+    "locale": "{{ model.data.locale }}"
+  }{% if not loop.last %},{% endif %}
+{% endfor %}
+]

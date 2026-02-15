@@ -1,0 +1,44 @@
+---
+layout: base.njk
+---
+
+{% set t = (en if locale == 'en' else uk) %}
+
+<article class="model-detail">
+  <h1>{{ t.title }}</h1>
+  
+  <div class="meta">
+    <p><strong>{{ i18n.strings[locale].built_in }}:</strong> {{ t.year }}</p>
+    <p><strong>{{ i18n.strings[locale].scale }}:</strong> {{ t.scale }}</p>
+  </div>
+
+  <div class="description">
+    {{ t.description | renderMarkdown | safe }}
+  </div>
+
+  <div class="story-content">
+    {{ t.story | renderMarkdown | safe }}
+  </div>
+
+  <h2>{{ i18n.strings[locale].model_gallery }}</h2>
+  <div class="gallery">
+    {% for image in images %}
+      <a href="{{ image }}" class="lightbox-trigger">
+        <img src="{{ image }}" alt="{{ title }}" loading="lazy">
+      </a>
+    {% endfor %}
+  </div>
+
+  {% if real_ship_images %}
+  <h2>{{ i18n.strings[locale].real_ship }}</h2>
+  <div class="gallery">
+    {% for image in real_ship_images %}
+      <a href="{{ image }}" class="lightbox-trigger">
+        <img src="{{ image }}" alt="{{ title }} (Real Ship)" loading="lazy">
+      </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <a href="/{{ locale }}/models/">{{ i18n.strings[locale].back_to_models }}</a>
+</article>

@@ -1,0 +1,23 @@
+# Node modules
+node_modules/
+
+# Eleventy output
+_site/
+
+# Local env files
+.env
+*.env.local
+
+# Build logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Mac system files
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+
+<h1>{{ title }}</h1>
+
+<div class="models-grid">
+{% for model in collections.model %}
+  {% if model.data.locale == locale %}
+    {% set t = (model.data.en if locale == 'en' else model.data.uk) %}
+    <div class="model-card">
+      <img src="{{ model.data.images[0] }}" alt="{{ t.title }}" loading="lazy">
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.year }}</p>
+      <a href="{{ model.url }}" class="btn-read">{{ i18n.strings[locale].read_more }}</a>
+    </div>
+  {% endif %}
+{% endfor %}
+</div>
