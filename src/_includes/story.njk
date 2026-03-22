@@ -4,14 +4,15 @@ layout: base.njk
 
 {% set t = (en if locale == 'en' else uk) %}
 
-<article class="story-content">
+<article class="story-article">
+  <span class="section-label">{{ i18n.strings[locale].our_story or 'Our Story' }}</span>
   <h1>{{ t.title }}</h1>
   
   {% if hero_image %}
     <img src="{{ hero_image }}" alt="{{ t.title }}" class="hero-image">
   {% endif %}
 
-  <div class="content">
+  <div class="story-content">
     {{ t.content | renderMarkdown | safe }}
   </div>
 </article>

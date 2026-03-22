@@ -1,0 +1,709 @@
+/*!* */
+/*   THE NAUTICAL ARCHIVE - NATIVE CSS CORE */
+/*   ------------------------------------*/
+/*   This stylesheet contains the core design tokens and components */
+/*   extracted from the "Sovereign Seas" and "Azure Mariner" design systems.*/
+/**!*/
+
+/*:root {*/
+/*    !* Fonts *!*/
+/*    --font-serif: 'Newsreader', serif;*/
+/*    --font-sans: 'Manrope', sans-serif;*/
+
+/*    !* Sovereign Seas Palette (The Classic Archive) *!*/
+/*    --color-navy: #001f3f;*/
+/*    --color-mahogany: #725a42;*/
+/*    --color-cream: #fbfbe2;*/
+/*    --color-sailcloth: #f2f2d9;*/
+
+/*    !* Azure Mariner Palette (The Modern Archivist - Turquoise) *!*/
+/*    --color-turquoise: #00A8A8;*/
+/*    --color-mist: #f0fdfa; !* Light turquoise-tinted background *!*/
+/*    --color-azure-dark: #007a7a;*/
+
+/*    !* Spacing & Utilities *!*/
+/*    --radius-sm: 4px;*/
+/*    --radius-md: 8px;*/
+/*    --transition-smooth: all 0.3s ease-in-out;*/
+/*}*/
+
+/*!* Base Styles *!*/
+/*body {*/
+/*    font-family: var(--font-sans);*/
+/*    background-color: var(--color-mist); !* Defaulting to the requested light background *!*/
+/*    color: var(--color-navy);*/
+/*    line-height: 1.6;*/
+/*    margin: 0;*/
+/*}*/
+
+/*h1, h2, h3, .serif-italic {*/
+/*    font-family: var(--font-serif);*/
+/*    font-style: italic;*/
+/*    font-weight: normal;*/
+/*}*/
+
+/*!* Core Components *!*/
+
+/*.nav-bar {*/
+/*    display: flex;*/
+/*    justify-content: space-between;*/
+/*    align-items: center;*/
+/*    padding: 1.5rem 3rem;*/
+/*    background: rgba(251, 251, 226, 0.9);*/
+/*    backdrop-filter: blur(10px);*/
+/*    position: sticky;*/
+/*    top: 0;*/
+/*    z-index: 100;*/
+/*}*/
+
+/*.brand-logo {*/
+/*    font-family: var(--font-serif);*/
+/*    font-size: 1.5rem;*/
+/*    font-weight: bold;*/
+/*    text-transform: uppercase;*/
+/*    letter-spacing: -0.02em;*/
+/*}*/
+
+/*.nav-links {*/
+/*    display: flex;*/
+/*    gap: 2rem;*/
+/*    list-style: none;*/
+/*}*/
+
+/*.nav-links a {*/
+/*    text-decoration: none;*/
+/*    color: var(--color-navy);*/
+/*    font-weight: 500;*/
+/*    transition: var(--transition-smooth);*/
+/*}*/
+
+/*.nav-links a:hover {*/
+/*    color: var(--color-turquoise);*/
+/*}*/
+
+/*.primary-button {*/
+/*    background-color: var(--color-turquoise);*/
+/*    color: white;*/
+/*    padding: 0.75rem 2rem;*/
+/*    border: none;*/
+/*    border-radius: var(--radius-sm);*/
+/*    font-family: var(--font-sans);*/
+/*    font-weight: 600;*/
+/*    cursor: pointer;*/
+/*    transition: var(--transition-smooth);*/
+/*}*/
+
+/*.primary-button:hover {*/
+/*    background-color: var(--color-azure-dark);*/
+/*    transform: translateY(-2px);*/
+/*}*/
+
+/*!* Artifact Card *!*/
+/*.artifact-card {*/
+/*    background: white;*/
+/*    border-radius: var(--radius-md);*/
+/*    overflow: hidden;*/
+/*    box-shadow: 0 10px 30px rgba(0, 31, 63, 0.05);*/
+/*    transition: var(--transition-smooth);*/
+/*}*/
+
+/*.artifact-card:hover {*/
+/*    transform: translateY(-10px);*/
+/*    box-shadow: 0 20px 40px rgba(0, 31, 63, 0.1);*/
+/*}*/
+
+/*.artifact-image {*/
+/*    width: 100%;*/
+/*    height: 300px;*/
+/*    object-fit: cover;*/
+/*}*/
+
+/*.artifact-content {*/
+/*    padding: 2rem;*/
+/*}*/
+
+/*!* Footer *!*/
+/*footer {*/
+/*    background-color: var(--color-navy);*/
+/*    color: var(--color-cream);*/
+/*    padding: 4rem 3rem;*/
+/*    text-align: center;*/
+/*}*/
+
+/*.footer-links {*/
+/*    display: flex;*/
+/*    justify-content: center;*/
+/*    gap: 3rem;*/
+/*    margin-bottom: 2rem;*/
+/*}*/
+
+/*.footer-links a {*/
+/*    color: rgba(251, 251, 226, 0.6);*/
+/*    text-decoration: none;*/
+/*    font-size: 0.875rem;*/
+/*    text-transform: uppercase;*/
+/*    letter-spacing: 0.1em;*/
+/*}*/
+
+/*.footer-links a:hover {*/
+/*    color: var(--color-turquoise);*/
+/*}*/
+
+/*
+   THE NAUTICAL ARCHIVE - COMPREHENSIVE NATIVE CSS
+   ----------------------------------------------
+   A full-site stylesheet containing all design tokens, layout patterns,
+   and UI components extracted from the Azure Mariner system.
+*/
+
+:root {
+    /* --- Design Tokens --- */
+    --font-serif: 'Newsreader', serif;
+    --font-sans: 'Manrope', sans-serif;
+
+    /* Palette */
+    --color-navy: #001f3f;
+    --color-turquoise: #00A8A8;
+    --color-turquoise-dark: #007a7a;
+    --color-turquoise-light: #e0fcfc;
+    --color-mahogany: #725a42;
+    --color-mist: #f0fdfa;
+    --color-cream: #fbfbe2;
+    --color-white: #ffffff;
+    --color-gray-100: #f3f4f6;
+    --color-gray-200: #e5e7eb;
+    --color-gray-600: #4b5563;
+
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 4rem;
+    --space-2xl: 8rem;
+
+    /* Utils */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 2px 4px rgba(0, 31, 63, 0.05);
+    --shadow-md: 0 10px 30px rgba(0, 31, 63, 0.05);
+    --transition: all 0.3s ease-in-out;
+}
+
+/* --- Base & Reset --- */
+* { box-sizing: border-box; }
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-mist);
+    color: var(--color-navy);
+    line-height: 1.6;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* --- Typography --- */
+h1, h2, h3, h4, .serif-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+h1 { font-size: clamp(3rem, 8vw, 5rem); margin-bottom: var(--space-md); }
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: var(--space-sm); }
+h3 { font-size: 1.75rem; }
+
+.section-label {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-turquoise-dark);
+    margin-bottom: var(--space-xs);
+    display: block;
+}
+
+/* --- Layout Systems --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md);
+    min-height: 70vh;
+}
+
+.grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-lg);
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Navigation --- */
+.nav-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-md) var(--space-xl);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--color-gray-200);
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--color-navy);
+    text-decoration: none;
+}
+
+.nav-menu {
+    display: flex;
+    gap: var(--space-lg);
+    list-style: none;
+    a {
+        text-decoration: none;
+        color: var(--color-navy);
+        font-weight: 600;
+        font-size: 0.875rem;
+        transition: var(--transition);
+        &:hover, &:active {
+            color: var(--color-turquoise);
+        }
+    }
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.875rem 2.5rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--color-turquoise);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-turquoise-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: var(--color-turquoise);
+    color: var(--color-turquoise);
+}
+
+.btn-outline:hover {
+    background: var(--color-turquoise-light);
+}
+
+/* --- Cards & UI Elements --- */
+.card {
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card-img-wrapper {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: var(--space-lg);
+}
+
+/* --- Forms --- */
+.form-group {
+    margin-bottom: var(--space-md);
+}
+
+.label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: var(--space-xs);
+    color: var(--color-gray-600);
+}
+
+.input, .textarea, .select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    background: var(--color-gray-100);
+    transition: var(--transition);
+}
+
+.input:focus, .textarea:focus {
+    outline: none;
+    border-color: var(--color-turquoise);
+    background: var(--color-white);
+}
+
+/* --- Tables & Lists --- */
+.spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    border-top: 1px solid var(--color-gray-200);
+}
+
+.spec-item {
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--color-gray-200);
+    font-size: 0.875rem;
+}
+
+.spec-label { font-weight: 700; text-transform: uppercase; color: var(--color-gray-600); }
+
+/* --- Footer --- */
+.site-footer {
+    background-color: var(--color-navy);
+    color: var(--color-cream);
+    padding: var(--space-xl) 0;
+    text-align: center;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+
+.footer-link {
+    color: rgba(251, 251, 226, 0.6);
+    text-decoration: none;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.copyright {
+    font-size: 0.7rem;
+    opacity: 0.4;
+    letter-spacing: 0.05em;
+}
+
+/* --- Hero Section --- */
+.hero {
+    text-align: center;
+    padding: var(--space-2xl) var(--space-lg);
+    background: linear-gradient(135deg, var(--color-mist) 0%, var(--color-turquoise-light) 100%);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-xl);
+}
+
+.hero h1 {
+    margin-bottom: var(--space-sm);
+}
+
+.hero p {
+    font-size: 1.25rem;
+    color: var(--color-gray-600);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* --- Section Blocks --- */
+.section {
+    padding: var(--space-xl) 0;
+}
+
+.section-title {
+    margin-bottom: var(--space-lg);
+}
+
+/* --- About Summary --- */
+.about-section {
+    background: var(--color-white);
+    padding: var(--space-xl);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--space-xl);
+}
+
+.about-section h2 {
+    margin-top: 0;
+}
+
+.about-section p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* --- Featured Section --- */
+.featured-section {
+    margin-bottom: var(--space-xl);
+}
+
+#random-model-container {
+    display: flex;
+    justify-content: center;
+}
+
+#random-model-container .card {
+    max-width: 400px;
+    width: 100%;
+}
+
+/* --- Gallery --- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-md);
+    margin: var(--space-lg) 0;
+}
+
+.gallery-item {
+    display: block;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.gallery-item:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-md);
+}
+
+.gallery-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- Model Detail --- */
+.model-detail {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.model-detail h1 {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+.model-meta {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-xl);
+    padding: var(--space-md) 0;
+    border-top: 1px solid var(--color-gray-200);
+    border-bottom: 1px solid var(--color-gray-200);
+    margin-bottom: var(--space-lg);
+}
+
+.model-meta p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.model-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: var(--space-lg);
+}
+
+.model-story {
+    background: var(--color-white);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-xl);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-turquoise);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    color: var(--color-turquoise-dark);
+}
+
+/* --- Story Page --- */
+.story-article {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.story-article h1 {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+.hero-image {
+    width: 100%;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.story-content {
+    font-size: 1.1rem;
+    line-height: 1.9;
+}
+
+.story-content p {
+    margin-bottom: var(--space-md);
+}
+
+/* --- Contact Form --- */
+.contact-form {
+    max-width: 600px;
+    margin: var(--space-xl) auto;
+    background: var(--color-white);
+    padding: var(--space-xl);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.contact-form h1 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: var(--space-lg);
+}
+
+/* --- Lightbox --- */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 31, 63, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: var(--space-lg);
+}
+
+.lightbox.hidden {
+    display: none;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-lg);
+    color: var(--color-white);
+    font-size: 2.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: var(--transition);
+}
+
+.lightbox-close:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* --- Utilities --- */
+.no-scroll {
+    overflow: hidden;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mb-lg {
+    margin-bottom: var(--space-lg);
+}
+
+.mb-xl {
+    margin-bottom: var(--space-xl);
+}
+
+/* --- Language Switcher --- */
+.lang-switcher {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.lang-switcher .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .nav-header {
+        flex-direction: column;
+        gap: var(--space-sm);
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-sm);
+    }
+
+    .hero {
+        padding: var(--space-xl) var(--space-md);
+    }
+
+    .model-meta {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-sm);
+    }
+
+    .footer-nav {
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+    }
+}

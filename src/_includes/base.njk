@@ -5,36 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title or metadata.title }}</title>
     <meta name="description" content="{{ description or metadata.description }}">
-    <link rel="stylesheet" href="/assets/css/index.css">
+    <link rel="stylesheet" href="/assets/css/nautical.css">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
   </head>
   <body>
-    <header>
-      <nav>
+    <header class="nav-header">
+      <a href="{{ '/' | localUrl(locale) }}" class="logo">{{ metadata.title }}</a>
+      <nav class="nav-menu">
         <a href="{{ '/' | localUrl(locale) }}">{{ i18n.strings[locale].home }}</a>
         <a href="{{ '/models/' | localUrl(locale) }}">{{ i18n.strings[locale].back_to_models }}</a>
         <a href="{{ '/story/' | localUrl(locale) }}">{{ i18n.strings[locale].story }}</a>
         <a href="{{ '/contact/' | localUrl(locale) }}">{{ i18n.strings[locale].contact }}</a>
-        
-        <div class="lang-switch">
-          {% for lang in i18n.languages %}
-            {% if lang.code != locale %}
-              <a href="{{ page.url | changeLanguage(lang.code) }}">{{ lang.label }}</a>
-            {% endif %}
-          {% endfor %}
-        </div>
       </nav>
+      <div class="lang-switcher">
+        {% for lang in i18n.languages %}
+          {% if lang.code != locale %}
+            <a href="{{ page.url | changeLanguage(lang.code) }}" class="btn btn-outline">{{ lang.label }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
     </header>
 
-    <main>
+    <main class="container">
       {{ content | safe }}
     </main>
 
-    <footer>
-      <p>&copy; {{ metadata.title }}</p>
+    <footer class="site-footer">
+      <nav class="footer-nav">
+        <a href="{{ '/' | localUrl(locale) }}" class="footer-link">{{ i18n.strings[locale].home }}</a>
+        <a href="{{ '/models/' | localUrl(locale) }}" class="footer-link">{{ i18n.strings[locale].back_to_models }}</a>
+        <a href="{{ '/story/' | localUrl(locale) }}" class="footer-link">{{ i18n.strings[locale].story }}</a>
+        <a href="{{ '/contact/' | localUrl(locale) }}" class="footer-link">{{ i18n.strings[locale].contact }}</a>
+      </nav>
+      <p class="copyright">&copy; {{ metadata.title }}</p>
     </footer>
 
     <script src="/assets/js/index.js"></script>

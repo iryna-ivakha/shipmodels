@@ -57,11 +57,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (localModels.length > 0) {
                     const randomModel = localModels[Math.floor(Math.random() * localModels.length)];
                     randomContainer.innerHTML = `
-                        <div class="model-card">
-                            <img src="${randomModel.image}" alt="${randomModel.title}">
-                            <h3>${randomModel.title}</h3>
-                            <a href="${randomModel.url}">View Model</a>
-                        </div>
+                        <article class="card">
+                            <div class="card-img-wrapper">
+                                <img src="${randomModel.image}" alt="${randomModel.title}">
+                            </div>
+                            <div class="card-body">
+                                <h3>${randomModel.title}</h3>
+                                <a href="${randomModel.url}" class="btn btn-primary">View Model</a>
+                            </div>
+                        </article>
                     `;
                 } else {
                     randomContainer.innerHTML = '<p>No models found.</p>';

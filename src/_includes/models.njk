@@ -2,18 +2,23 @@
 layout: base.njk
 ---
 
+<span class="section-label">{{ i18n.strings[locale].collection or 'Collection' }}</span>
 <h1>{{ title }}</h1>
 
-<div class="models-grid">
+<div class="grid-auto">
 {% for model in collections.model %}
   {% if model.data.locale == locale %}
     {% set t = (model.data.en if locale == 'en' else model.data.uk) %}
-    <div class="model-card">
-      <img src="{{ model.data.images[0] }}" alt="{{ t.title }}" loading="lazy">
-      <h3>{{ t.title }}</h3>
-      <p>{{ t.year }}</p>
-      <a href="{{ model.url }}" class="btn-read">{{ i18n.strings[locale].read_more }}</a>
-    </div>
+    <article class="card">
+      <div class="card-img-wrapper">
+        <img src="{{ model.data.images[0] }}" alt="{{ t.title }}" loading="lazy">
+      </div>
+      <div class="card-body">
+        <h3>{{ t.title }}</h3>
+        <p>{{ t.year }}</p>
+        <a href="{{ model.url }}" class="btn btn-primary">{{ i18n.strings[locale].read_more }}</a>
+      </div>
+    </article>
   {% endif %}
 {% endfor %}
 </div>

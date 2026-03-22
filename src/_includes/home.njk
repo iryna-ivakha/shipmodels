@@ -5,21 +5,25 @@ layout: base.njk
 {% set t = (en if locale == 'en' else uk) %}
 
 <section class="hero">
+  <span class="section-label">{{ i18n.strings[locale].welcome or 'Welcome' }}</span>
   <h1>{{ t.title }}</h1>
   <p>{{ t.description }}</p>
 </section>
 
-<section class="about-summary">
-  <h2>{{ i18n.strings[locale].about }}</h2>
+<section class="about-section">
+  <span class="section-label">{{ i18n.strings[locale].about }}</span>
+  <h2 class="serif-italic">{{ i18n.strings[locale].about }}</h2>
   <p>{{ t.about_summary | renderMarkdown | safe }}</p>
-  <a href="{{ '/story/' | localUrl(locale) }}">{{ i18n.strings[locale].read_more }}</a>
+  <a href="{{ '/story/' | localUrl(locale) }}" class="btn btn-primary">{{ i18n.strings[locale].read_more }}</a>
 </section>
 
-<section class="random-model">
-  <h2>{{ i18n.strings[locale].models }}</h2>
+<section class="featured-section">
+  <span class="section-label">{{ i18n.strings[locale].featured or 'Featured' }}</span>
+  <h2 class="serif-italic">{{ i18n.strings[locale].models }}</h2>
   <div id="random-model-container">
-    <!-- Content will be injected by JS or server-side if possible -->
-    <p>Loading random model...</p>
+    <p>Loading...</p>
   </div>
-  <a href="{{ '/models/' | localUrl(locale) }}">{{ i18n.strings[locale].models }}</a>
+  <div class="text-center mb-lg">
+    <a href="{{ '/models/' | localUrl(locale) }}" class="btn btn-outline">{{ i18n.strings[locale].view_all or i18n.strings[locale].models }}</a>
+  </div>
 </section>
